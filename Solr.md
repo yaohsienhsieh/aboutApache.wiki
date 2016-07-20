@@ -8,8 +8,14 @@ bin/solr stop -all ; rm -Rf example/cloud/
 
 bin/post -c userlog /mnt/solr/data/year=2016/month=06/day=01/
 
+solr start with max heap:
+
+bin/solr start -m 6g
+
 丟資料到solr的指令
-solr/bin/post -c userlog -type application/json /logfile
+
+solr/bin/post -c userlog -type application/json /logfile 
+
 如果是目錄就加個/*
 
 # solr設定：
