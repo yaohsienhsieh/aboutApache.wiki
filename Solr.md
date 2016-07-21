@@ -1,3 +1,7 @@
+# solr基本：
+
+[Solr官方網站](http://lucene.apache.org/solr/)
+
 Solr indexes are called cores
 
 # solr指令：
