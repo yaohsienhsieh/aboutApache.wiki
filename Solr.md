@@ -21,3 +21,7 @@ solr/bin/post -c userlog -type application/json /logfile
 # solr設定：
 
 solr core需要四個檔案：e.g. solr.xml
+
+# 視覺化 Banana
+
+[Banana](https://github.com/lucidworks/banana)
