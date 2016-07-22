@@ -1,34 +1,34 @@
 #Hadoop ecosystem
 
 ##Pig
-###設定schema
+###設定SCHEMA
 
-rawdata = LOAD '/user/maria_dev/123.csv' USING PigStorage(',') AS (exchange:chararray, symbol:chararray, date:chararray, open:float, high:float, low:float, close:float, volume:int, adj_close:float); 
+`rawdata = LOAD '/user/maria_dev/123.csv' USING PigStorage(',') AS (exchange:chararray, symbol:chararray, date:chararray, open:float, high:float, low:float, close:float, volume:int, adj_close:float); `
 
-### 查看schema
-DESCRIBE rawdata;
+### 查看SCHEMA
+`DESCRIBE rawdata;`
 
 ### 設定新RELATIONS
-rawdatalimit = LIMIT rawdata 100; 
+`rawdatalimit = LIMIT rawdata 100; `
 
-DESCRIBE rawdatalimit;
+`DESCRIBE rawdatalimit;`
 
 ###取要的欄位
-getcolumns = FOREACH rawdatalimit GENERATE exchange, symbol, open; 
+`getcolumns = FOREACH rawdatalimit GENERATE exchange, symbol, open; `
 
-DESCRIBE getcolumns; 
+`DESCRIBE getcolumns; `
 
 ###將資料存到HDFS檔案，沒有目錄會自動創建，如下範例，會存在123.csv「資料夾」目錄底下，而非自訂檔案名，檔名為part-r-00000
-STORE getcolumns INTO '/user/maria_dev/123.csv' USING PigStorage(','); 
+`STORE getcolumns INTO '/user/maria_dev/123.csv' USING PigStorage(','); `
 
 ###Join兩個RELATIONS
-raw1 = LOAD '/user/maria_dev/123.csv' using PigStorage(',') AS (exchange:chararray, symbol:chararray, date:chararray, open:float, high:float, low:float, close:float, volume:int, adj_close:float);
+`raw1 = LOAD '/user/maria_dev/123.csv' using PigStorage(',') AS (exchange:chararray, symbol:chararray, date:chararray, open:float, high:float, low:float, close:float, volume:int, adj_close:float);`
 
-raw4 = LOAD '/user/maria_dev/456.csv' using PigStorage(',') AS (exchange:chararray, symbol:chararray, date:chararray, open:float, high:float, low:float, close:float, volume:int, adj_close:float);
+`raw4 = LOAD '/user/maria_dev/456.csv' using PigStorage(',') AS (exchange:chararray, symbol:chararray, date:chararray, open:float, high:float, low:float, close:float, volume:int, adj_close:float);`
 
-raw5 = JOIN raw1 BY (exchange), raw4 BY (close);
+`raw5 = JOIN raw1 BY (exchange), raw4 BY (close);`
 
-DESCRIBE raw5;
+`DESCRIBE raw5;`
 
 ### ORDER BY
 
@@ -79,9 +79,276 @@ Pig：
 
 `DUMP B;`
 
+### 1.4 Type Casting
 
+SQL：
 
-##Hive
+`SELECT col1::INTEGER, col2::VARCHAR FROM mutable;`
 
+Pig：
 
-##zookeeper
+`A = LOAD 'data' USING PigStorage() AS (col1:int, col2:chararray, col3:float);`
+
+`B = FOREACH A GENERATE (int)col1, (chararray)col2;`
+
+`DUMP B;`
+
+### 1.5 Limit
+
+SQL：
+
+`SELECT * FROM mytable LIMIT 10;`
+
+Pig：
+
+`A = LOAD 'data' USING PigStorage();`
+
+`B = LIMIT A 10;`
+
+`DUMP B;`
+
+### 1.6 Order By
+
+SQL：
+
+`SELECT * FROM mytable ORDER BY col1 ASC;`
+
+Pig：
+
+`A = LOAD 'data' USING PigStorage() AS (col1:int, col2:chararray);`
+
+`B = ORDER A BY col1 ASC;`
+
+`DUMP B;`
+
+### 1.7 Distinct
+
+SQL：
+
+`SELECT DISTINCT col1, col2 FROM mytable;`
+
+Pig：
+
+`A = LOAD 'data' USING PigStorage() AS (col1:int, col2:chararray, col3:float);`
+
+`B = FOREACH A GENERATE col1, col2;`
+
+`C = DISTINCT B;``
+
+`DUMP C;`
+
+## 2. Where
+### 2.1 One Condition
+
+SQL：
+
+`SELECT * FROM mytable WHERE col1 > 20;`
+
+Pig：
+
+`A = LOAD 'data' USING PigStorage() AS (col1:int, col2:chararray);`
+
+`B = FILTER A BY col1 > 20;`
+
+`DUMP B;`
+
+### 2.2 AND/OR
+
+SQL：
+
+`SELECT * FROM mytable WHERE col1 > 20 AND col2 == 'red';`
+
+Pig：
+
+`A = LOAD 'data' USING PigStorage() AS (col1:int, col2:chararray);`
+
+`B = FILTER A BY (col1 > 20 AND col2 == 'red');`
+
+`DUMP B;`
+
+### 2.3 Like
+
+SQL：
+
+`SELECT * FROM mytable WHERE col1 like 'pig%';`
+
+Pig：
+
+`A = LOAD 'data' USING PigStorage() AS (col1:chararray);`
+
+`B = FILTER A BY col1 matches 'pig.*';`
+
+`DUMP B;`
+
+## 3. Join
+### 3.1 Inner Join
+
+SQL：
+
+`SELECT * FROM mytable INNER JOIN othertable ON mytable.col1 = othertable.col1;`
+
+Pig：
+
+`A = LOAD 'data1' USING PigStorage() AS (col1:int, col2:chararray);`
+
+`B = LOAD 'data2' USING PigStorage() AS (col1:int, col2:chararray);`
+
+`C = JOIN A BY col1, B BY col1;`
+
+`DUMP C;`
+
+### 3.2 Left Outer Join
+
+SQL：
+
+`SELECT * FROM mytable LEFT OUTER JOIN othertable ON mytable.col1 = othertable.col1;`
+
+Pig：
+
+`A = LOAD 'data1' USING PigStorage() AS (col1:int, col2:chararray);`
+
+`B = LOAD 'data2' USING PigStorage() AS (col1:int, col2:chararray);`
+
+`C = JOIN A by col1 LEFT OUTER, B BY col1;`
+
+`DUMP C;`
+
+### 3.3 Right Outer Join
+
+SQL：
+
+`SELECT * FROM mytable RIGHT OUTER JOIN othertable ON mytable.col1 = othertable.col1;`
+
+Pig：
+
+`A = LOAD 'data1' USING PigStorage() AS (col1:int, col2:char array);`
+
+`B = LOAD 'data2' USING PigStorage() AS (col1:int, col2:char array);`
+
+`C = JOIN A by col1 RIGHT OUTER, B BY col1;`
+
+`DUMP C;`
+
+### 3.4 Full Outer Join
+
+SQL：
+
+`SELECT * FROM mytable FULL OUTER JOIN othertable ON mytable.col1 = othertable.col1;`
+
+Pig：
+
+`A = LOAD 'data1' USING PigStorage() AS (col1:int, col2:chararray);`
+
+`B = LOAD 'data2' USING PigStorage() AS (col1:int, col2:chararray);`
+
+`C = JOIN A by col1 FULL OUTER, B BY col1;`
+
+`DUMP C;`
+
+### 3.5 Cross
+
+SQL：
+
+`SELECT * FROM mytable, othertable;`
+
+Pig：
+
+`A = LOAD 'data1' USING PigStorage() AS (col1:int, col2:chararray);`
+
+`B = LOAD 'data2' USING PigStorage() AS (col1:int, col2:chararray);`
+
+`C = CROSS A, B;`
+
+`DUMP C;`
+
+## 4. Group By
+### 4.1 Count all records
+
+SQL：
+
+`SELECT COUNT(*) FROM mutable;`
+
+Pig：
+
+`A = LOAD 'data' USING PigStorage() AS (col1:int, col2:chararray, col3:float); `
+
+`B = GROUP A ALL;`
+
+`C = FOREACH B GENERATE COUNT(A);`
+
+DUMP C;
+
+### 4.2 Distinct Count
+
+SQL：
+
+`SELECT COUNT(DISTINCT col1) AS COUNT FROM mutable;`
+
+Pig：
+
+`A = LOAD 'data' USING PigStorage() AS (col1:int, col2:chararray, col3:float);`
+
+`B = FOREACH A GENERATE col1;`
+
+`C = DISTINCT B;`
+
+`D = GROUP C BY col1;`
+
+`E = FOREACH D GENERATE COUNT(C) AS count;`
+
+`DUMP E;`
+
+### 4.3 Distinct Count by Column
+
+SQL：
+
+`SELECT col1, COUNT(DISTINCT col2) AS COUNT FROM mytable GROUP BY col1;`
+
+Pig：
+
+`A = LOAD 'data' USING PigStorage() AS (col1:int, col2:chararray, col3:float); `
+
+`B = GROUP A by col1;`
+
+`C = FOREACH B {`
+
+`D = DISTINCT A.col2;`
+
+`GENERATE group as col1, COUNT(D) as count;}`
+
+`DUMP C;`
+
+### 5. Union
+
+SQL：
+
+`SELECT mycolumn FROM mytable1 UNION SELECT mycolumn FROM mytable2`
+
+Pig
+
+`A = LOAD 'data1' USING PigStorage() AS (col1:int);`
+
+`B = LOAD 'data2' USING PigStorage() AS (col1:int);`
+
+`C = UNION A, B;`
+
+`DUMP C;`
+
+### 5.1 Union all
+
+SQL：
+
+`SELECT * FROM mytable1 UNION SELECT * FROM mytable2`
+
+Pig：
+
+`A = LOAD 'data1' USING PigStorage() AS (col1:int, col2:chararray, col3:float);`
+
+`B = LOAD 'data2' USING PigStorage() AS (col4:int, col5:chararray);`
+
+`C = UNION A, B;`
+
+`DUMP C;`
+
+## Hive
+## ZooKeeper
