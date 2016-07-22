@@ -24,6 +24,34 @@ STORE getcolumns INTO '/user/maria_dev/123.csv' USING PigStorage(',');
 ### 參考資料：
 [hortonworks-hadoop-tutorial](http://hortonworks.com/hadoop-tutorial/how-to-use-basic-pig-commands/)
 
+[Pig’s Data Model](http://chimera.labs.oreilly.com/books/1234000001811/ch04.html)
+
+#Pig Latin 與 SQL 對照表
+##1. Select
+###1.1 Select All
+SQL：
+
+`SELECT * FROM mytable;`
+
+Pig：
+
+`A = LOAD 'data' USING PigStorage(); `
+
+`DUMP A;`
+
+###1.2 Select by columns
+SQL：
+
+`SELECT col1, col2 FROM mytable;`
+
+Pig：
+
+`A = LOAD 'data' USING PigStorage() AS (col1:int, col2:chararray, col3:float);`
+
+`B = FOREACH A GENERATE col1, col2;`
+
+`DUMP B;`
+
 ##Hive
 
 
