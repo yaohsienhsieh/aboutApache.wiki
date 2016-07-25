@@ -1,6 +1,33 @@
 #Hadoop ecosystem
+## Basic
+### Pig
+a. 要進到 Pig shell 裡請在 Linux shell 下輸入 pig
 
-##Pig
+b. 要離開 Pig 的 grunt shell 請輸入 quit;
+
+### Hive
+a. 要進到 Hive shell 裡請在 Linux shell 下輸入 hive
+
+b. Hive 的指令最後都要加 ; 才會被視為完整的命令
+
+c. 要離開 Hive shell 請輸入 quit;
+
+### 其它
+a. 指令最前端若為 $, 代表是要在 Linux shell 裡下此指令
+
+b. 指令最前端若為 grunt>, 代表是要在 Pig 裡下此指令
+
+c. 指令最前端若為 hive>, 代表是要在 Hive 裡下此指令
+
+d. 指令最前端若為 psql>, 代表是要在 PostgreSQL 裡下此指令
+
+e. 要在 Putty terminal 裡做複製,請按 ctrl + insert
+
+f. 要在 Putty terminal 裡做貼上,請按滑鼠右鍵或按 shift + insert
+
+
+
+## Pig
 ###設定SCHEMA
 
 `rawdata = LOAD '/user/maria_dev/123.csv' USING PigStorage(',') AS (exchange:chararray, symbol:chararray, date:chararray, open:float, high:float, low:float, close:float, volume:int, adj_close:float); `
@@ -349,6 +376,9 @@ Pig：
 `C = UNION A, B;`
 
 `DUMP C;`
+
+## 實用教學：
+[Apache Pig的一些基礎概念及用法總結](http://www.codelast.com/%E5%8E%9F%E5%88%9Bpig%E4%B8%AD%E7%9A%84%E4%B8%80%E4%BA%9B%E5%9F%BA%E7%A1%80%E6%A6%82%E5%BF%B5%E6%80%BB%E7%BB%93/)
 
 ## Hive
 ## ZooKeeper
