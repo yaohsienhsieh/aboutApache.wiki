@@ -25,8 +25,6 @@ e. 要在 Putty terminal 裡做複製,請按 ctrl + insert
 
 f. 要在 Putty terminal 裡做貼上,請按滑鼠右鍵或按 shift + insert
 
-
-
 ## Pig
 ###設定SCHEMA
 
@@ -376,6 +374,7 @@ Pig：
 `C = UNION A, B;`
 
 `DUMP C;`
+### 參考指令：
 
 ## 實用教學：
 [Apache Pig的一些基礎概念及用法總結](http://www.codelast.com/%E5%8E%9F%E5%88%9Bpig%E4%B8%AD%E7%9A%84%E4%B8%80%E4%BA%9B%E5%9F%BA%E7%A1%80%E6%A6%82%E5%BF%B5%E6%80%BB%E7%BB%93/)
