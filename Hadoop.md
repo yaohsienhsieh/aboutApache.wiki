@@ -361,7 +361,7 @@ Pig：
 ### 參考指令：
 
 ### 實用教學：
-[Apache Pig的一些基礎概念及用法總結](http://www.codelast.com/%E5%8E%9F%E5%88%9Bpig%E4%B8%AD%E7%9A%84%E4%B8%80%E4%BA%9B%E5%9F%BA%E7%A1%80%E6%A6%82%E5%BF%B5%E6%80%BB%E7%BB%93/)
+[Apache Pig中文教程合集](http://www.codelast.com/%E5%8E%9F%E5%88%9Bapache-pig%E4%B8%AD%E6%96%87%E6%95%99%E7%A8%8B%E9%9B%86%E5%90%88/)
 
 [自訂 Pig Eval Function – 基礎篇](https://fenriswolf.me/2012/03/26/自訂-pig-eval-function-基礎篇/) 
 
