@@ -1,6 +1,13 @@
 # Hadoop ecosystem
 ## Basic
+
+[Hadoop File System (FS) shell ](http://hadoop.apache.org/docs/current/hadoop-project-dist/hadoop-common/FileSystemShell.html#ls)
+
 example：
+
+hadoop job -list
+
+## Machine example：
 
 4core 32G NameNode * 2
 
