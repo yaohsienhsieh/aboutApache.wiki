@@ -1,5 +1,11 @@
 # Hadoop ecosystem
 ## Basic
+example：
+
+4core 32G NameNode * 2
+
+8core 32G DataNode * 3
+
 ## Pig
 
 [Apache Pig 官方文件](http://pig.apache.org/docs/r0.16.0/start.html)
@@ -387,5 +393,13 @@ d. 指令最前端若為 psql>, 代表是要在 PostgreSQL 裡下此指令
 e. 要在 Putty terminal 裡做複製,請按 ctrl + insert
 
 f. 要在 Putty terminal 裡做貼上,請按滑鼠右鍵或按 shift + insert
+
+
+### else：
+
+sqoop連線=sql to hadoop
+
+(關聯式資料庫)
+
 
 ## ZooKeeper
