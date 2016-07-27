@@ -29,3 +29,8 @@ solr core需要四個檔案：e.g. solr.xml
 # 視覺化 Banana
 
 [Banana](https://github.com/lucidworks/banana)
+
+# 解決問題：
+找不重複id可以使用SimpleFacetParameters
+
+solrperformanceproblem
