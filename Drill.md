@@ -53,9 +53,11 @@ Drill 預設Web
 ## Support Pig：
 
 Count How Many
+
 `select count(columns[7]) from dfs.`/mnt/123/456/789/pigtest.csv/` WHERE columns[5] = '2015' AND columns[6] = '9';`
 
 Individual View_ID
+
 `select distinct count(columns[4]) from dfs.`/mnt/drill/data/aspig/pigtest.csv/` WHERE columns[5] = '2015' AND columns[6] = '9';`
 
 
