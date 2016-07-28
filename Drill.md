@@ -50,7 +50,14 @@ Drill 預設Web
 
 `create table dfs.tmp.uidpidcount_0425 as select columns[2] as UID, columns[8] as PID, count(*) as _COUNT from dfs.`/Users/123/456/abc/` where columns[8] <> '0' and LENGTH(columns[8]) < 6 group by columns[2], columns[8] order by columns[2], columns[8];`
 
+## Support Pig：
+
+Count How Many
 `select count(columns[7]) from dfs.`/mnt/123/456/789/pigtest.csv/` WHERE columns[5] = '2015' AND columns[6] = '9';`
+
+Individual View_ID
+`select distinct count(columns[4]) from dfs.`/mnt/drill/data/aspig/pigtest.csv/` WHERE columns[5] = '2015' AND columns[6] = '9';`
+
 
 `#!/bin/env bash`
 
