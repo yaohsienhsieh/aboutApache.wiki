@@ -54,11 +54,13 @@ Drill 預設Web
 
 Count How Many
 
-`select count(columns[7]) from dfs.`/mnt/123/456/789/pigtest.csv/` WHERE columns[5] = '2015' AND columns[6] = '9';`
+`select count(columns[0]) from dfs.`/mnt/123/456/789/pigtest.csv/` WHERE columns[5] = '2015' AND columns[6] = '9';`
 
 Individual View_ID
 
 `select distinct count(columns[4]) from dfs.`/mnt/drill/data/aspig/pigtest.csv/` WHERE columns[5] = '2015' AND columns[6] = '9';`
+
+`select distinct COUNT(columns[4]) from dfs.`/mnt/drill/data/aspig/warroom_data.csv/` WHERE columns[5] = '2016' AND columns[6] = '7';`
 
 
 `#!/bin/env bash`
