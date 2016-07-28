@@ -48,7 +48,9 @@ Drill 預設Web
 
 `select columns[2] as UID, columns[8] as PID, count(*) as _COUNT from dfs.`/Users/martinhsieh/Documents/abc/` where columns[8] <> '0' and LENGTH(columns[8]) < 6 group by columns[2], columns[8] order by columns[2], columns[8];`
 
-`create table dfs.tmp.uidpidcount_0425 as select columns[2] as UID, columns[8] as PID, count(*) as _COUNT from dfs.`/Users/martinhsieh/Documents/abc/` where columns[8] <> '0' and LENGTH(columns[8]) < 6 group by columns[2], columns[8] order by columns[2], columns[8];`
+`create table dfs.tmp.uidpidcount_0425 as select columns[2] as UID, columns[8] as PID, count(*) as _COUNT from dfs.`/Users/123/456/abc/` where columns[8] <> '0' and LENGTH(columns[8]) < 6 group by columns[2], columns[8] order by columns[2], columns[8];`
+
+`select count(columns[7]) from dfs.`/mnt/123/456/789/pigtest.csv/` WHERE columns[5] = '2015' AND columns[6] = '9';`
 
 `#!/bin/env bash`
 
