@@ -62,9 +62,11 @@ Individual View_ID
 
 `select distinct COUNT(columns[4]) from dfs.`/mnt/drill/data/aspig/warroom_data.csv/` WHERE columns[5] = '2016' AND columns[6] = '7';`
 
-`select distinct COUNT(columns[4]) from dfs.`/mnt/drill/data/aspig/warroom_data.csv/` WHERE columns[5] = '2015';`
+`select distinct COUNT(columns[4]) from dfs.`/mnt/drill/data/aspig/warroom_data.csv/` WHERE columns[5] = '2015';`  select distinct COUNT不符合語法規則，切記！
 
 ` select distinct COUNT(columns[4]) from dfs.`/mnt/drill/data/aspig/pigtest.csv/` WHERE columns[5] = '2015' AND columns[6] = '9' AND columns[7] = 29  UNION select distinct COUNT(columns[5]) from dfs.`/mnt/drill/data/aspig/pigtest.csv/` WHERE columns[5] = '2015' AND columns[6] = '9' AND columns[7] = 29;`
+  select distinct COUNT不符合語法規則，切記！
+
 
 
 
