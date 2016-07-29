@@ -1,3 +1,7 @@
+# Note
+
+github會把｀｀吃掉，要記得補上路徑的｀｀
+
 ### SQL指令：
 `bin/drill-embedded`  
 啟動Drill單點版
@@ -66,6 +70,10 @@ Individual View_ID
 
 ` select distinct COUNT(columns[4]) from dfs.`/mnt/drill/data/aspig/pigtest.csv/` WHERE columns[5] = '2015' AND columns[6] = '9' AND columns[7] = 29  UNION select distinct COUNT(columns[5]) from dfs.`/mnt/drill/data/aspig/pigtest.csv/` WHERE columns[5] = '2015' AND columns[6] = '9' AND columns[7] = 29;`
   select distinct COUNT不符合語法規則，切記！
+
+正解，記得補上｀｀：
+
+`SELECT COUNT(DISTINCT columns[4]) from dfs.`/mnt/drill/data/aspig/warroom_data.csv/` WHERE columns[5] = '2016' AND columns[6] = '7';`
 
 
 
