@@ -4,8 +4,6 @@
 
 Solr indexes are called cores
 
-http://104.155.194.226:8983/solr/banana/src/index.html#/dashboard
-
 # solr指令：
 
 bin/solr start -e cloud -noprompt
