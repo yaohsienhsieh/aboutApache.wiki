@@ -410,3 +410,6 @@ sqoop連線=sql to hadoop
 
 
 ## ZooKeeper
+
+## getmerge files :
+hadoop fs -getmerge gs://abc/* /root/abc
